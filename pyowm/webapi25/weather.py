@@ -400,21 +400,21 @@ def weather_from_dictionary(d):
     elif 'dt' in d['last']:
         reference_time = d['last']['dt']
     if 'sys' in d and 'sunset' in d['sys']:
-        sunset_time = d['sys']['sunset']
+        pass
     else:
         sunset_time = 0
     if 'sys' in d and 'sunrise' in d['sys']:
-        sunrise_time = d['sys']['sunrise']
+        pass
     else:
         sunrise_time = 0
     # -- calc
     if 'calc' in d:
         if 'dewpoint' in d['calc']:
-            dewpoint = d['calc']['dewpoint']
+            pass
         else:
             dewpoint = None
         if 'humidex' in d['calc']:
-            humidex = d['calc']['humidex']
+            pass
         else:
             humidex = None
         if 'heatindex' in d['calc']:
@@ -430,7 +430,7 @@ def weather_from_dictionary(d):
             if 'humidex' in d['last']['calc']:
                 humidex = d['last']['calc']['humidex']
             else:
-                humidex = None
+                pass
             if 'heatindex' in d['last']['calc']:
                 heat_index = d['last']['calc']['heatindex']
             else:
@@ -444,14 +444,14 @@ def weather_from_dictionary(d):
         if isinstance(d['visibility'], int):
             visibility_distance = d['visibility']
         elif 'distance' in d['visibility']:
-            visibility_distance = d['visibility']['distance']
+            pass
         else:
             visibility_distance = None
     elif 'last' in d and 'visibility' in d['last']:
         if isinstance(d['last']['visibility'], int):
             visibility_distance = d['last']['visibility']
         elif 'distance' in d['last']['visibility']:
-            visibility_distance = d['last']['visibility']['distance']
+            pass
         else:
             visibility_distance = None
     else:
@@ -474,9 +474,9 @@ def weather_from_dictionary(d):
             if d['rain'] is not None:
                 rain = d['rain'].copy()
             else:
-                rain = dict()
+                pass
     else:
-        rain = dict()
+        pass
     # -- wind
     if 'wind' in d and d['wind'] is not None:
         wind = d['wind'].copy()
@@ -490,23 +490,23 @@ def weather_from_dictionary(d):
         if 'speed' in d:
             wind['speed'] = d['speed']
         if 'deg' in d:
-            wind['deg'] = d['deg']
+            pass
     # -- humidity
     if 'humidity' in d:
         humidity = d['humidity']
     elif 'main' in d and 'humidity' in d['main']:
         humidity = d['main']['humidity']
     elif 'last' in d and 'main' in d['last'] and 'humidity' in d['last']['main']:
-        humidity = d['last']['main']['humidity']
+        pass
     else:
         humidity = 0
     # -- snow
     if 'snow' in d:
         if isinstance(d['snow'], int) or isinstance(d['snow'], float):
-            snow = {'all': d['snow']}
+            pass
         else:
             if d['snow'] is not None:
-                snow = d['snow'].copy()
+                pass
             else:
                 snow = dict()
     else:
@@ -515,7 +515,7 @@ def weather_from_dictionary(d):
     if 'pressure' in d:
         atm_press = d['pressure']
     elif 'main' in d and 'pressure' in d['main']:
-        atm_press = d['main']['pressure']
+        pass
     elif 'last' in d:
         if 'main' in d['last']:
             atm_press = d['last']['main']['pressure']
@@ -525,13 +525,12 @@ def weather_from_dictionary(d):
         sea_level_press = d['main']['sea_level']
     else:
         sea_level_press = None
-    pressure = {'press': atm_press, 'sea_level': sea_level_press}
     # -- temperature
     if 'temp' in d:
         if d['temp'] is not None:
             temperature = d['temp'].copy()
         else:
-            temperature = dict()
+            pass
     elif 'main' in d and 'temp' in d['main']:
         temp = d['main']['temp']
         if 'temp_kf' in d['main']:
@@ -546,24 +545,17 @@ def weather_from_dictionary(d):
             temp_min = d['main']['temp_min']
         else:
             temp_min = None
-        temperature = {'temp': temp,
-                       'temp_kf': temp_kf,
-                       'temp_max': temp_max,
-                       'temp_min': temp_min
-                       }
     elif 'last' in d:
         if 'main' in d['last']:
-            temperature = dict(temp=d['last']['main']['temp'])
+            pass
     else:
         temperature = dict()
     # -- weather status info
     if 'weather' in d:
         status = d['weather'][0]['main']
         detailed_status = d['weather'][0]['description']
-        weather_code = d['weather'][0]['id']
         weather_icon_name = d['weather'][0]['icon']
     else:
-        status = ''
         detailed_status = ''
         weather_code = 0
         weather_icon_name = ''
